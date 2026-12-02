@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+stty -icanon -echo min 1 time 0
+(cat snake.beep; cat) | ./beeper.com
+stty sane

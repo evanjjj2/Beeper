@@ -1,0 +1,3 @@
+*.beep linguist-language=Beeper linguist-detectable=true
+beeper.com binary
+play_snake linguist-vendored

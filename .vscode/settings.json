@@ -1,0 +1,8 @@
+{
+  "terminal.integrated.profiles.linux": {
+    "Beeper": {
+      "path": "/workspaces/Beeper/beeper.com",
+      "icon": "terminal"
+    }
+  }
+}
