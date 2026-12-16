@@ -9,7 +9,7 @@
     const instructions=[];let i=0,line=1,col=1;
     while(i<source.length){
       const ch=source[i];
-      if(/\\s/.test(ch)){if(ch==="\\n"){line++;col=1;}else col++;i++;continue;}
+      if(/\s/.test(ch)){if(ch==="\\n"){line++;col=1;}else col++;i++;continue;}
       const token=source.slice(i,i+4);
       if(token.length!==4||!TOKEN_RE.test(token))throw new Error("Invalid source at line "+line+", column "+col+": expected a four-letter Beeper token.");
       const opcode=parseInt(Array.from(token,c=>c===c.toUpperCase()?"1":"0").join(""),2);
