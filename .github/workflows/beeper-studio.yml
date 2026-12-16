@@ -1,0 +1,47 @@
+name: Beeper Studio Tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  studio-tests:
+    name: Studio tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+
+    steps:
+      - name: Check out Beeper
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check studio/vm-core.js
+          node --check studio/app.js
+          node --check studio/tests/vm-core.test.cjs
+          node --check studio/tests/studio-integration.test.cjs
+
+      - name: Run Studio and VM integration tests
+        run: node --test studio/tests/*.test.cjs
+
+      - name: Verify required Studio app files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s studio/index.html
+          test -s studio/style.css
+          test -s studio/app.js
+          test -s studio/vm-core.js
+          test -s studio/manifest.webmanifest
+          test -s studio/sw.js
+          echo "All required Studio files are present."
