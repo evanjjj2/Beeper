@@ -58,14 +58,14 @@ test("v3 remains the default and beep remains a no-op",()=>{
   assert.equal(outputText(VM.run(VM.createMachine(parsed))),"1");
 });
 test("v4 header enables explicit HALT extension",()=>{
-  const parsed=parse("BEEPER/4\\nBEEP beep beEP");
+  const parsed=parse("BEEPER/4\nBEEP beep beEP");
   assert.equal(parsed.version,4);
   const vm=VM.run(VM.createMachine(parsed));
   assert.equal(vm.halted,true);
   assert.equal(vm.tape[0],1);
 });
 test("v4 YIELD pauses and can resume",()=>{
-  const vm=VM.run(VM.createMachine(parse("BEEPER/4\\nBEEP beep beEp BEEP")));
+  const vm=VM.run(VM.createMachine(parse("BEEPER/4\nBEEP beep beEp BEEP")));
   assert.equal(vm.yielded,true);
   assert.equal(vm.tape[0],1);
   VM.run(vm);
@@ -73,7 +73,7 @@ test("v4 YIELD pauses and can resume",()=>{
 });
 test("v4 SYS calls an installed host adapter with service and memory",()=>{
   let called=false;
-  const source="BEEPER/4\\nbeep beeP beep beeP BEEP";
+  const source="BEEPER/4\nbeep beeP beep beeP BEEP";
   const vm=VM.run(VM.createMachine(parse(source),{
     syscall:(service,tape,ptr)=>{called=true;assert.equal(service,1);tape[ptr+1]=77;return 0;}
   }));
@@ -82,15 +82,15 @@ test("v4 SYS calls an installed host adapter with service and memory",()=>{
   assert.equal(vm.tape[1],77);
 });
 test("v4 SYS fails explicitly without a host adapter",()=>{
-  const vm=VM.run(VM.createMachine(parse("BEEPER/4\\nbeep beeP beep bEEP")));
+  const vm=VM.run(VM.createMachine(parse("BEEPER/4\nbeep beeP beep bEEP")));
   assert.match(vm.error,/PSI SYS unavailable/);
 });
 test("v4 TRAP reports its immediate code",()=>{
-  const vm=VM.run(VM.createMachine(parse("BEEPER/4\\nbeep bEep beeP beeP")));
+  const vm=VM.run(VM.createMachine(parse("BEEPER/4\nbeep bEep beeP beeP")));
   assert.match(vm.error,/Beeper trap 17/);
 });
 test("v4 rejects truncated and unknown extensions",()=>{
-  assert.throws(()=>parse("BEEPER/4\\nbeep"),/Truncated v4 extension escape/);
-  assert.throws(()=>parse("BEEPER/4\\nbeep beep"),/Unknown v4 extension ID 0/);
-  assert.throws(()=>parse("BEEPER/4\\nbeep beeP BEEP"),/Truncated operand/);
+  assert.throws(()=>parse("BEEPER/4\nbeep"),/Truncated v4 extension escape/);
+  assert.throws(()=>parse("BEEPER/4\nbeep beep"),/Unknown v4 extension ID 0/);
+  assert.throws(()=>parse("BEEPER/4\nbeep beeP BEEP"),/Truncated operand/);
 });
