@@ -7,6 +7,13 @@
   const MAX_STEPS = 1000000;
   let program = [], pairs = new Map(), vm = null, filename = "untitled.beep", running = false, runTimer = null;
 
+  const STORAGE_KEY = "beeper-studio-draft-v1";
+  function persistDraft() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ source: $("source").value, filename })); } catch (_) { /* storage may be unavailable in private/sandboxed contexts */ }
+  }
+  function restoreDraft() {
+    try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); if (saved && typeof saved.source === "string") { $("source").value = saved.source; filename = typeof saved.filename === "string" ? saved.filename : "untitled.beep"; $("filename").textContent = filename; } } catch (_) { /* ignore invalid or unavailable local storage */ }
+  }
   function parse(source) {
     const instructions = [];
     let i = 0, line = 1, col = 1;
@@ -123,7 +130,7 @@
   });
   $("stepBtn").addEventListener("click",()=>{if(!vm || vm.halted || vm.error)loadProgram();step();});
   $("resetBtn").addEventListener("click",()=>loadProgram());
-  $("source").addEventListener("input",()=>{stopRun();try{const p=parse($("source").value);$("tokenCount").textContent=p.instructions.length+" instructions";$("state").textContent="Edited";$("state").className="status busy";}catch(e){$("tokenCount").textContent="Syntax issue";$("state").textContent="Syntax error";$("state").className="status error";}});
+  $("source").addEventListener("input",()=>{stopRun();persistDraft();try{const p=parse($("source").value);$("tokenCount").textContent=p.instructions.length+" instructions";$("state").textContent="Edited";$("state").className="status busy";}catch(e){$("tokenCount").textContent="Syntax issue";$("state").textContent="Syntax error";$("state").className="status error";}});
   $("sampleBtn").addEventListener("click",()=>{$("source").value=SAMPLE;filename="example.beep";$("filename").textContent=filename;loadProgram();});
   $("clearBtn").addEventListener("click",()=>{$("source").value="";filename="untitled.beep";$("filename").textContent=filename;loadProgram();});
   $("newBtn").addEventListener("click",()=>{if($("source").value.trim()&&!confirm("Start a new file? Unsaved changes will be lost."))return;$("source").value="";filename="untitled.beep";$("filename").textContent=filename;loadProgram();});
@@ -131,6 +138,9 @@
   $("fileInput").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;$("source").value=await f.text();filename=f.name;$("filename").textContent=filename;loadProgram();e.target.value="";});
   $("saveBtn").addEventListener("click",()=>{const blob=new Blob([$("source").value],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename.endsWith(".beep")?filename:filename+".beep";a.click();URL.revokeObjectURL(url);});
   $("copyOutput").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("output").textContent);showDiagnostic("Output copied to clipboard.","success");}catch{showDiagnostic("Clipboard access is unavailable in this browser.","error");}});
-  window.addEventListener("beforeunload",e=>{if($("source").value.trim()&&filename==="untitled.beep"){e.preventDefault();e.returnValue="";}});
+  window.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey))return;const k=e.key.toLowerCase();if(k==="enter"){e.preventDefault();$("runBtn").click();}else if(k==="s"){e.preventDefault();$("saveBtn").click();}else if(k==="o"){e.preventDefault();$("openBtn").click();}});
+  window.addEventListener("beforeunload",()=>persistDraft());
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  restoreDraft();
   loadProgram();
 })();
