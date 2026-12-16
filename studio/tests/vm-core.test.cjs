@@ -33,8 +33,8 @@ test("parser rejects invalid tokens and unmatched loops",()=>{
   assert.throws(()=>parse("bEEp"),/Unmatched loop start/);
 });
 test("pointer boundaries and instruction budget are enforced",()=>{
-  assert.throws(()=>VM.run(VM.createMachine(parse("BeEp"),{tapeSize:2})).error,/cannot move left/);
-  assert.throws(()=>VM.run(VM.createMachine(parse("bEep BeEP"),{tapeSize:1})).error,/cannot move right/);
+  assert.match(VM.run(VM.createMachine(parse("BeEp"),{tapeSize:2})).error,/cannot move left/);
+  assert.match(VM.run(VM.createMachine(parse("bEep BeEP"),{tapeSize:1})).error,/cannot move right/);
   const vm=VM.run(VM.createMachine(parse("bEep BEEP bEEp bEeP"),{maxSteps:8}));
   assert.match(vm.error,/step limit/);
 });
