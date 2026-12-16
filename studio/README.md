@@ -4,9 +4,9 @@ This is the first usable Studio interface, hosted as a static web app. Open `ind
 
 ## Included
 
-- Beeper v3 source editor with token count
+- Beeper v3 and explicitly marked experimental v4 source editor with token count
 - Strict four-character, case-sensitive token parser
-- Shared JavaScript VM core used by the browser app and automated Node tests
+- Shared JavaScript VM core used directly by the browser app and automated Node tests
 - Run, pause, single-step, and reset controls
 - Standard-input text field
 - ASCII and decimal output panel
@@ -14,6 +14,7 @@ This is the first usable Studio interface, hosted as a static web app. Open `ind
 - Open local `.beep` / text files and save source as `.beep`
 - Matched-loop validation and source line/column diagnostics
 - One-million-instruction execution limit
+- Explicit `BEEPER/4` header support for experimental HALT, YIELD, SYS, and TRAP extensions
 
 ## Reference VM profile
 
@@ -55,7 +56,7 @@ The cross-platform GitHub Actions workflow also runs these tests before building
 
 ## Current limitations
 
-This is a browser-hosted reference interpreter and editor, not yet the complete cross-platform native Studio. It does not yet compile native executables, provide a multi-file project workspace, or implement the v4 portable system interface. Browser file access is user-initiated through Open and Save. The IDE logic is currently JavaScript; migrating the editor/tooling core into Beeper depends on first specifying and implementing the required v4 file, memory, and host-service operations.
+This is a browser-hosted reference interpreter and editor, not yet the complete cross-platform native Studio. The editor now runs through the same shared JavaScript VM core as the automated tests, rather than maintaining a second interpreter in the UI. The browser preview can parse and execute the experimental v4 control extensions; v4 SYS deliberately reports that no host adapter is installed. The portable system interface is still a draft, and filesystem, terminal, clock, and process services are not wired. It does not yet compile native executables or provide a multi-file project workspace. Browser file access is user-initiated through Open and Save. The IDE logic is still JavaScript; moving more Studio tooling into Beeper depends on specifying and implementing the required v4 file, memory, and host-service operations.
 
 ## Publish with GitHub Pages
 
