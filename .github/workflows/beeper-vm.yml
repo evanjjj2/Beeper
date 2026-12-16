@@ -22,7 +22,7 @@ jobs:
         uses: ilammy/msvc-dev-cmd@v1
       - name: Build reference VM (Windows)
         if: runner.os == 'Windows'
-        run: cl /std:c11 /O2 /W4 vm\\beeper_vm.c /Fe:beeper-vm.exe
+        run: cl /std:c11 /O2 /W4 vm/beeper_vm.c /Fe:beeper-vm.exe
       - name: Run v3 probes
         shell: bash
         run: |
