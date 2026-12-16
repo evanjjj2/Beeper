@@ -12,7 +12,7 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Beeper Studio home"><span class="brand-mark">B</span><span>Beeper <b>Studio</b><small>v3 playground</small></span></a>
+    <a class="brand" href="#" aria-label="Beeper Studio home"><span class="brand-mark">B</span><span>Beeper <b>Studio</b><small>v3 / v4 preview</small></span></a>
     <div class="top-actions">
       <span id="state" class="status">Ready</span>
       <button id="newBtn" class="quiet">New</button>
@@ -23,8 +23,8 @@
   </header>
   <main>
     <section class="hero">
-      <div><p class="eyebrow">LOW-LEVEL • CASE-ENCODED • 4-BIT OPCODES</p><h1>Your Beeper workspace.</h1><p class="sub">Write, run, and inspect Beeper v3 programs in your browser.</p></div>
-      <div class="version">LANGUAGE <strong>v3</strong><span>Reference profile</span></div>
+      <div><p class="eyebrow">LOW-LEVEL • CASE-ENCODED • 4-BIT OPCODES</p><h1>Your Beeper workspace.</h1><p class="sub">Write, run, and inspect Beeper v3 and explicitly marked v4 programs in your browser.</p></div>
+      <div class="version">LANGUAGE <strong id="languageVersion">3</strong><span id="versionNote">Reference VM</span></div>
     </section>
     <section class="workspace">
       <div class="editor-panel panel">
@@ -49,8 +49,9 @@
       <div class="panel memory-panel"><div class="panel-head"><b>Memory tape</b><span class="muted">BYTE CELLS</span></div><div id="memory" class="memory"></div><p class="hint">Showing the active cell and nearby memory. Values wrap from 0 to 255.</p></div>
       <div class="panel diagnostics"><div class="panel-head"><b>Diagnostics</b><span class="muted">MESSAGES</span></div><div id="diagnostic" class="message">Ready to execute.</div><div class="opcode-note"><b>Quick reference</b><p><code>BEEP</code> +1 · <code>BEEp</code> −1 · <code>BEeP</code> +10 · <code>BEep</code> −10</p><p><code>BeEP</code> right · <code>BeEp</code> left · <code>BeeP</code> ASCII · <code>Beep</code> decimal</p><p><code>bEEP</code> input · <code>bEEp</code>/<code>bEeP</code> loop · <code>bEep</code> zero</p><p><code>beEP</code> copy · <code>beEp</code> paste · <code>beeP</code> skip-if-zero · <code>beep</code> no-op</p></div></div>
     </section>
-    <footer><span>Beeper Studio • early preview</span><span>v3 semantics preserved · v4 extensions not enabled</span></footer>
+    <footer><span>Beeper Studio • early preview</span><span>Shared VM core · v4 extensions experimental</span></footer>
   </main>
+  <script src="vm-core.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
