@@ -1,28 +1,37 @@
 name: Beeper v3 reference VM
-
 on:
   push:
     branches: [beeper-studio-foundation]
   pull_request:
     branches: [beeper-studio-foundation]
   workflow_dispatch:
-
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Build reference VM
+      - name: Build reference VM (Unix)
+        if: runner.os != 'Windows'
         run: cc -std=c99 -O2 -Wall -Wextra -pedantic vm/beeper_vm.c -o beeper-vm
+      - name: Build reference VM (Windows)
+        if: runner.os == 'Windows'
+        run: gcc -std=c99 -O2 -Wall -Wextra -pedantic vm/beeper_vm.c -o beeper-vm.exe
+        shell: bash
       - name: Run v3 probes
         shell: bash
         run: |
           set -euo pipefail
+          VM=./beeper-vm
+          if [[ "$RUNNER_OS" == "Windows" ]]; then VM=./beeper-vm.exe; fi
           check() {
             local file="$1"
             local expected="$2"
             local actual
-            actual="$(./beeper-vm "$file")"
+            actual="$("$VM" "$file")"
             if [[ "$actual" != "$expected" ]]; then
               printf 'FAIL %s: expected <%s>, got <%s>\n' "$file" "$expected" "$actual" >&2
               exit 1
@@ -37,3 +46,7 @@ jobs:
           check tests/v3/t06-skip.beep "0"
           check tests/v3/t07-clip.beep "1"
           check tests/v3/t08-eof.beep "0" </dev/null
+          check tests/v3/t09-add10-wrap.beep "4"
+          check tests/v3/t10-sub10-wrap.beep "246"
+          check tests/v3/t11-pointer-roundtrip.beep "7"
+          check tests/v3/t12-nested-loops.beep "0"
