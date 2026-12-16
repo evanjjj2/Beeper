@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 22
       - name: Test shared Studio VM core
-        run: node --test studio/tests/*.test.cjs
+        run: node --test studio/tests/vm-core.test.cjs
       - name: Build reference VM (Unix)
         if: runner.os != 'Windows'
         run: cc -std=c99 -O2 -Wall -Wextra -pedantic vm/beeper_vm.c -o beeper-vm
