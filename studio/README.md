@@ -39,6 +39,10 @@ These are Studio preview profile rules pending comparison with the original `bee
 - Draft source and filename are saved in browser local storage on edits
 - Keyboard shortcuts: Ctrl/Cmd+Enter runs, Ctrl/Cmd+S saves, and Ctrl/Cmd+O opens
 
+## Native mobile preview builds
+
+The repository includes a Capacitor host configuration. The manual workflow at [`.github/workflows/native-packages.yml`](../.github/workflows/native-packages.yml) generates an Android debug APK and an unsigned iOS Simulator app from the same `studio/` web app. These are preview/test builds, not signed store releases. Run the workflow manually from the GitHub Actions tab; it does not run on every push.
+
 ## Tests
 
 Run the shared VM unit tests with Node.js 22 or later:
@@ -47,7 +51,7 @@ Run the shared VM unit tests with Node.js 22 or later:
 node --test studio/tests/*.test.cjs
 ```
 
-The cross-platform GitHub Actions workflow also runs these tests before building the C reference VM.
+The cross-platform GitHub Actions workflow also runs these tests before building the C reference VM. Both test and Pages deployment workflows are manual-only to avoid notification spam.
 
 ## Current limitations
 
