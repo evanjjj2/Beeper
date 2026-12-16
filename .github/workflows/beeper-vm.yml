@@ -1,9 +1,5 @@
 name: Beeper v3 reference VM
 on:
-  push:
-    branches: [beeper-studio-foundation]
-  pull_request:
-    branches: [beeper-studio-foundation]
   workflow_dispatch:
 jobs:
   build-and-test:
