@@ -3,7 +3,8 @@ const assert=require("node:assert/strict");
 const VM=require("../vm-core.js");
 const parse=source=>VM.parse(source);
 const execute=(source,options)=>VM.run(VM.createMachine(parse(source),options));
-const token=(name,count)=>Array(count).fill(name).join(" ");\nconst outputText=vm=>new TextDecoder().decode(new Uint8Array(vm.outputBytes));
+const token=(name,count)=>Array(count).fill(name).join(" ");
+const outputText=vm=>new TextDecoder().decode(new Uint8Array(vm.outputBytes));
 test("case-encoded tokens decode to all sixteen opcodes",()=>{
   const names=["beep","beeP","beEp","beEP","bEep","bEeP","bEEp","bEEP","Beep","BeeP","BeEp","BeEP","BEep","BEeP","BEEp","BEEP"];
   assert.deepEqual(parse(names.join(" ")).instructions.map(x=>x.opcode),Array.from({length:16},(_,i)=>i));
