@@ -4,7 +4,7 @@
 
 Beeper (`.beep`) is a 4-bit case-encoded programming language with zero external runtime dependencies. It includes an interactive shell (`./beeper.com`) and compiles `.beep` source code directly into standalone Linux x86_64 (`a.out`) and Windows x86_64 (`a.exe`) executables.
 
-## Quick Start
+## Beeper Studio (early preview)\n\nA browser-based editor and v3 reference runner is available in [`studio/`](studio/). See [`studio/README.md`](studio/README.md) for features, the explicit VM profile, and setup.\n\n## Quick Start
 
 Run the shell and compiler:
 ```bash
