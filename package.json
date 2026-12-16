@@ -4,7 +4,7 @@
   "private": true,
   "description": "Cross-platform Capacitor host for Beeper Studio",
   "scripts": {
-    "test:vm": "node --test studio/tests/vm-core.test.cjs",
+    "test:vm": "node --test studio/tests/*.test.cjs",
     "android:sync": "cap sync android",
     "ios:sync": "cap sync ios"
   },
