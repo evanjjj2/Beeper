@@ -130,7 +130,7 @@
   });
   $("stepBtn").addEventListener("click",()=>{if(!vm || vm.halted || vm.error)loadProgram();step();});
   $("resetBtn").addEventListener("click",()=>loadProgram());
-  $("source").addEventListener("input",()=>{stopRun();persistDraft();try{const p=parse($("source").value);$("tokenCount").textContent=p.instructions.length+" instructions";$("state").textContent="Edited";$("state").className="status busy";}catch(e){$("tokenCount").textContent="Syntax issue";$("state").textContent="Syntax error";$("state").className="status error";}});
+  $("source").addEventListener("input",()=>{stopRun();persistDraft();loadProgram();if(vm && vm.error){$("state").textContent="Syntax error";$("state").className="status error";}});
   $("sampleBtn").addEventListener("click",()=>{$("source").value=SAMPLE;filename="example.beep";$("filename").textContent=filename;loadProgram();});
   $("clearBtn").addEventListener("click",()=>{$("source").value="";filename="untitled.beep";$("filename").textContent=filename;loadProgram();});
   $("newBtn").addEventListener("click",()=>{if($("source").value.trim()&&!confirm("Start a new file? Unsaved changes will be lost."))return;$("source").value="";filename="untitled.beep";$("filename").textContent=filename;loadProgram();});
