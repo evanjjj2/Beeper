@@ -6,7 +6,8 @@ This is the first usable Studio interface, hosted as a static web app. Open `ind
 
 - Beeper v3 source editor with token count
 - Strict four-character, case-sensitive token parser
-- Run, pause, single-step, and reset controls\n- Shared JavaScript VM core used by the browser app and automated Node tests
+- Shared JavaScript VM core used by the browser app and automated Node tests
+- Run, pause, single-step, and reset controls
 - Standard-input text field
 - ASCII and decimal output panel
 - 30,000-cell memory tape view
@@ -14,7 +15,7 @@ This is the first usable Studio interface, hosted as a static web app. Open `ind
 - Matched-loop validation and source line/column diagnostics
 - One-million-instruction execution limit
 
-## Reference VM profile (not a claim about undocumented historical behavior)
+## Reference VM profile
 
 The repository's v3 README documents byte cells and the 16 opcode meanings, but does not define several machine details. This browser preview makes these explicit choices:
 
@@ -31,9 +32,26 @@ The repository's v3 README documents byte cells and the 16 opcode meanings, but 
 
 These are Studio preview profile rules pending comparison with the original `beeper.com` compiler. The preview does not alter the v3 ISA and keeps `beep` as a no-op.
 
-## Browser app features\n\n- Installable as a Progressive Web App (PWA) in browsers that support installation.\n- Core interface assets are cached for offline relaunch after the first successful visit.\n- Draft source and filename are saved in browser local storage on edits.\n- Keyboard shortcuts: Ctrl/Cmd+Enter runs, Ctrl/Cmd+S saves, and Ctrl/Cmd+O opens.\n\n## Current limitations
+## Browser app features
 
-This is a browser-hosted reference interpreter and editor, not yet the complete cross-platform native Studio. It does not yet compile native executables, persist projects to a workspace automatically, or provide the v4 portable system interface. Browser file access is user-initiated through Open and Save. The IDE logic is currently JavaScript; migrating the editor/tooling core into Beeper depends on first specifying and implementing the required v4 file, memory, and host-service operations.
+- Installable as a Progressive Web App (PWA) in browsers that support installation
+- Core interface assets, including the shared VM core, are cached for offline relaunch after the first successful visit
+- Draft source and filename are saved in browser local storage on edits
+- Keyboard shortcuts: Ctrl/Cmd+Enter runs, Ctrl/Cmd+S saves, and Ctrl/Cmd+O opens
+
+## Tests
+
+Run the shared VM unit tests with Node.js 22 or later:
+
+```sh
+node --test studio/tests/*.test.cjs
+```
+
+The cross-platform GitHub Actions workflow also runs these tests before building the C reference VM.
+
+## Current limitations
+
+This is a browser-hosted reference interpreter and editor, not yet the complete cross-platform native Studio. It does not yet compile native executables, provide a multi-file project workspace, or implement the v4 portable system interface. Browser file access is user-initiated through Open and Save. The IDE logic is currently JavaScript; migrating the editor/tooling core into Beeper depends on first specifying and implementing the required v4 file, memory, and host-service operations.
 
 ## Publish with GitHub Pages
 
