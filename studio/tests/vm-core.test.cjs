@@ -15,7 +15,7 @@ test("add ten and subtract ten wrap modulo 256",()=>{
 });
 test("loops execute and nested loops are paired",()=>{
   assert.equal(outputText(execute("bEep "+token("BEEP",3)+" bEEp BEEp bEeP Beep")),"0");
-  assert.equal(outputText(execute("bEep BEEP BEEP bEEp BEEP bEEp BEEp bEeP BEEp bEeP Beep")),"0");
+  assert.equal(outputText(execute("bEep BEEP BEEP bEEp BEEP bEEp BEEp bEeP bEeP Beep")),"0");
 });
 test("conditional skip skips exactly one decoded instruction",()=>{assert.equal(outputText(execute("bEep beeP BEEP Beep")),"0");});
 test("clip register copies and pastes a byte",()=>{
