@@ -1,4 +1,4 @@
-name: Beeper v3 reference VM
+name: Beeper VM cross-platform tests
 on:
   workflow_dispatch:
 jobs:
@@ -14,7 +14,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Test shared Studio VM core
+      - name: Test shared Studio VM core (v3 and experimental v4)
         run: node --test studio/tests/vm-core.test.cjs
       - name: Build reference VM (Unix)
         if: runner.os != 'Windows'
