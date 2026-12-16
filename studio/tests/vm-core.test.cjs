@@ -19,7 +19,7 @@ test("increments and wraps byte cells",()=>{
   assert.equal(outputText(execute("bEep BEEp Beep")),"255");
 });
 test("add ten and subtract ten wrap modulo 256",()=>{
-  assert.equal(outputText(execute("bEep "+token("BEeP",26)+" Beep"),"4");
+  assert.equal(outputText(execute("bEep "+token("BEeP",26)+" Beep")),"4");
   assert.equal(outputText(execute("bEep BEep Beep")),"246");
 });
 test("loops execute and nested loops are paired",()=>{
