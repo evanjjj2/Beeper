@@ -37,4 +37,4 @@ This is a browser-hosted reference interpreter and editor, not yet the complete 
 
 ## Publish with GitHub Pages
 
-In the repository settings, enable Pages for branch `beeper-studio-foundation` and set the folder to `/studio` if the Pages configuration supports that folder. Otherwise publish from the branch root and use a workflow to deploy `studio/` as the Pages artifact. The direct preview path after deployment is `/studio/`.
+In the repository settings, open **Settings → Pages**, choose **GitHub Actions** as the build and deployment source, and save. The workflow in `.github/workflows/pages.yml` then deploys the contents of this directory to the site root. The expected URL is `https://evanjjj2.github.io/Beeper/` once Pages is enabled and the deployment succeeds. The workflow cannot enable Pages itself because the connected GitHub permission does not include repository Pages administration.
