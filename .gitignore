@@ -3,3 +3,10 @@ a.exe
 *.elf
 *.bin
 __pycache__/
+
+# Capacitor / native build outputs
+node_modules/
+android/
+ios/
+build/
+.DS_Store
