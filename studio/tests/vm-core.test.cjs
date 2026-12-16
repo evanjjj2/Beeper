@@ -78,7 +78,7 @@ test("v4 SYS calls an installed host adapter with service and memory",()=>{
     syscall:(service,tape,ptr)=>{called=true;assert.equal(service,1);tape[ptr+1]=77;return 0;}
   }));
   assert.equal(called,true);
-  assert.equal(vm.tape[0],0);
+  assert.equal(vm.tape[0],1); // SYS returns 0, then the following BEEP increments it.
   assert.equal(vm.tape[1],77);
 });
 test("v4 SYS fails explicitly without a host adapter",()=>{
