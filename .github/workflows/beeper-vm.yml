@@ -10,6 +10,12 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Node.js for Studio tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test shared Studio VM core
+        run: node --test studio/tests/*.test.cjs
       - name: Build reference VM (Unix)
         if: runner.os != 'Windows'
         run: cc -std=c99 -O2 -Wall -Wextra -pedantic vm/beeper_vm.c -o beeper-vm
