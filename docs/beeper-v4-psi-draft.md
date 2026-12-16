@@ -1,6 +1,6 @@
 # Beeper v4 and Portable System Interface (PSI) — design draft
 
-Status: architecture proposal. Nothing in this document changes the v3 instruction set or claims that v4 is implemented.
+Status: experimental implementation milestone. The browser reference VM now recognizes the explicit v4 header and prototype extension IDs 1–4. This is not a frozen ABI: the C VM, PSI service catalog, and host adapters do not yet implement v4. Nothing here changes the v3 instruction set.
 
 ## 1. Compatibility and source selection
 
@@ -36,7 +36,7 @@ The first token after the v4 escape selects one of sixteen extension slots. Init
 | 4 | TRAP | 1 | Raise a program-defined trap code. |
 | 5–15 | Reserved | — | Must fail as unknown until standardized. |
 
-No v4 extension is implemented yet. IDs are provisional until conformance tests and an ABI review are complete.
+The JavaScript browser reference VM currently prototypes extension decoding for IDs 1–4. SYS delegates to an injected host callback; YIELD pauses the VM; HALT stops it; TRAP raises an error carrying its immediate code. These IDs remain provisional until the PSI catalog, C VM, conformance tests, and ABI review are complete.
 
 ## 4. SYS calling convention
 
@@ -100,3 +100,17 @@ The container must not embed host-native machine code as the only executable rep
 - Deterministic VM behavior under identical input.
 - Step, memory, and handle limits.
 - Identical core test vectors across every host adapter.
+
+## 8. Experimental browser VM status
+
+The Studio browser VM accepts the exact first-line marker `BEEPER/4`. Without that marker, source remains v3 and `beep` remains a no-op.
+
+The current JavaScript reference implementation decodes the prototype escape form and supports:
+- SYS with a one-byte service immediate, delegated to an injected host callback. The callback receives the service number, tape, current pointer, and VM object, and must return an unsigned 8-bit status.
+- YIELD, which pauses a run so the host can resume it.
+- HALT, which ends execution successfully.
+- TRAP with a one-byte trap code, which stops execution with an explicit error.
+
+This is an execution prototype, not a portable system interface. No filesystem, terminal, clock, or process service numbers are frozen or implemented. The C reference VM remains v3-only. Browser code must not claim file or process access until a permission-aware PSI adapter exists.
+
+The browser test suite includes v3 compatibility and v4 extension decoding cases. These tests are committed, but must be run in CI before this prototype is treated as verified.
