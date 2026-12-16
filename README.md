@@ -4,7 +4,7 @@
 
 Beeper (`.beep`) is a 4-bit case-encoded programming language with zero external runtime dependencies. It includes an interactive shell (`./beeper.com`) and compiles `.beep` source code directly into standalone Linux x86_64 (`a.out`) and Windows x86_64 (`a.exe`) executables.
 
-## Beeper Studio (early preview)\n\nA browser-based editor and v3 reference runner is available in [`studio/`](studio/). See [`studio/README.md`](studio/README.md) for features, the explicit VM profile, and setup.\n\n## Quick Start
+## Beeper Studio (early preview)\n\nA browser-based editor and v3 reference runner is available in [`studio/`](studio/). See [`studio/README.md`](studio/README.md) for features, the explicit VM profile, and setup.\n\n## Project status\n\n- [Beeper Studio browser preview](studio/) — editor, v3 reference runner, stepping, memory inspection, local file open/save, autosaved drafts, and installable/offline PWA support.\n- [C99 reference VM](vm/) — portable command-line implementation of the documented v3 instruction set.\n- [v3 conformance probes](tests/v3/) — automated tests for arithmetic, loops, pointer movement, clip register, input EOF, and no-op behavior.\n- [v4 + Portable System Interface draft](docs/beeper-v4-psi-draft.md) — proposed versioned extension scheme; not implemented yet.\n- [Platform delivery matrix](docs/studio-platform-matrix.md) — distinguishes existing code from uncompleted native ports.\n\nThe full six-platform Studio is **not finished yet**. The web preview and VM are prototypes; native desktop/mobile shells and Beeper-authored IDE logic remain future work.\n\n## Quick Start
 
 Run the shell and compiler:
 ```bash
