@@ -4,7 +4,7 @@ Status: implementation tracker. A checked box means code exists and has been exe
 
 | Target | Current state | Remaining work |
 |---|---|---|
-| Web | Browser app with PWA manifest, offline cache, and draft persistence | Verify deployment and install on real browsers; finish PSI host integration |
+| Web | Browser app with PWA manifest, offline cache, draft persistence, and an experimental JavaScript v4 extension decoder | Verify deployment and install on real browsers; run expanded VM tests; implement permission-aware PSI host integration |
 | Linux | C99 reference VM source and cross-platform CI build/test target | Verify CI run; publish native desktop package and connect host adapter |
 | Windows | C99 reference VM source and cross-platform CI build/test target | Verify CI run; publish native desktop package and connect host adapter |
 | macOS | C99 reference VM source and cross-platform CI build/test target | Verify CI run; publish native desktop package and connect host adapter |
@@ -23,7 +23,11 @@ Status: implementation tracker. A checked box means code exists and has been exe
 1. Run the VM and Studio test workflows and retain successful logs.
 2. Verify PWA install and offline behavior in supported desktop and mobile browsers.
 3. Generate and install Android and iOS preview builds.
-4. Implement and freeze v4 source, bytecode, and PSI contracts.
+4. Complete the v4 source/extension conformance suite, then freeze source, bytecode, and PSI contracts.
 5. Move editor/project/debugger logic into Beeper source and use a small host adapter for OS services.
 6. Add native desktop packaging and verify all six platform adapters against identical conformance tests.
 7. Publish a support matrix that distinguishes tested features from unsupported sandbox capabilities.
+
+## Experimental v4 milestone
+
+The browser reference VM now parses the explicit `BEEPER/4` header and prototypes SYS, YIELD, HALT, and TRAP extension decoding. The C VM remains v3-only, and no filesystem or terminal PSI services are wired to the browser yet. The added JavaScript tests are committed but still require a successful CI run before being marked verified.
