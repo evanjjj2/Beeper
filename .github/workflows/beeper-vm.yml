@@ -1,0 +1,68 @@
+name: Beeper VM cross-platform tests
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout Beeper Studio foundation branch
+        uses: actions/checkout@v4
+        with:
+          ref: beeper-studio-foundation
+      - name: Set up Node.js for Studio tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test shared Studio VM core (v3 and experimental v4)
+        run: node --test studio/tests/vm-core.test.cjs
+      - name: Build reference VM (Unix)
+        if: runner.os != 'Windows'
+        run: cc -std=c99 -O2 -Wall -Wextra -pedantic vm/beeper_vm.c -o beeper-vm
+      - name: Set up MSVC
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+      - name: Build reference VM (Windows)
+        if: runner.os == 'Windows'
+        run: cl /std:c11 /O2 /W4 vm/beeper_vm.c /Fe:beeper-vm.exe
+      - name: Run v3 probes
+        shell: bash
+        run: |
+          set -euo pipefail
+          VM=./beeper-vm
+          if [[ "$RUNNER_OS" == "Windows" ]]; then VM=./beeper-vm.exe; fi
+          check() {
+            local file="$1"
+            local expected="$2"
+            local actual
+            actual="$("$VM" "$file")"
+            if [[ "$actual" != "$expected" ]]; then
+              printf 'FAIL %s: expected <%s>, got <%s>\\n' "$file" "$expected" "$actual" >&2
+              exit 1
+            fi
+            printf 'PASS %s => %s\\n' "$file" "$actual"
+          }
+          check tests/v3/t01-increment.beep "1"
+          check tests/v3/t02-decrement-wrap.beep "255"
+          check tests/v3/t03-reset.beep "0"
+          check tests/v3/t04-noop.beep "1"
+          check tests/v3/t05-loop.beep "0"
+          check tests/v3/t06-skip.beep "0"
+          check tests/v3/t07-clip.beep "1"
+          check tests/v3/t08-eof.beep "0" </dev/null
+          check tests/v3/t09-add10-wrap.beep "4"
+          check tests/v3/t10-sub10-wrap.beep "246"
+          check tests/v3/t11-pointer-roundtrip.beep "7"
+          check tests/v3/t12-nested-loops.beep "0"
+      - name: Upload VM executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: beeper-vm-${{ runner.os }}
+          path: beeper-vm*
+          if-no-files-found: error
+          retention-days: 30
