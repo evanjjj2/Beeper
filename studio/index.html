@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <title>Beeper Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Beeper Studio home"><span class="brand-mark">B</span><span>Beeper <b>Studio</b><small>v3 playground</small></span></a>
+    <div class="top-actions">
+      <span id="state" class="status">Ready</span>
+      <button id="newBtn" class="quiet">New</button>
+      <button id="openBtn" class="quiet">Open</button>
+      <button id="saveBtn" class="quiet">Save .beep</button>
+      <input id="fileInput" type="file" accept=".beep,.txt,text/plain" hidden>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">LOW-LEVEL • CASE-ENCODED • 4-BIT OPCODES</p><h1>Your Beeper workspace.</h1><p class="sub">Write, run, and inspect Beeper v3 programs in your browser.</p></div>
+      <div class="version">LANGUAGE <strong>v3</strong><span>Reference profile</span></div>
+    </section>
+    <section class="workspace">
+      <div class="editor-panel panel">
+        <div class="panel-head"><div><span class="dot"></span><b id="filename">untitled.beep</b><span class="muted">SOURCE</span></div><div class="head-actions"><button id="sampleBtn" class="small">Load example</button><button id="clearBtn" class="small">Clear</button></div></div>
+        <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Beeper source editor" placeholder="Write Beeper instructions here...">bEep BEEP Beep</textarea>
+        <div class="editor-foot"><span id="tokenCount">3 instructions</span><span>Whitespace separates tokens</span></div>
+      </div>
+      <div class="side">
+        <div class="panel controls">
+          <div class="panel-head"><b>Run controls</b><span class="muted">EXECUTION</span></div>
+          <div class="buttons"><button id="runBtn" class="primary">▶ Run</button><button id="stepBtn">Step</button><button id="resetBtn">Reset</button></div>
+          <label class="field">Program input <textarea id="stdin" rows="2" placeholder="Text supplied to bEEP"></textarea></label>
+          <div class="stats"><div><span>Instruction</span><b id="pc">0 / 3</b></div><div><span>Pointer</span><b id="ptr">0</b></div><div><span>Current cell</span><b id="cell">0</b></div><div><span>Steps</span><b id="steps">0</b></div></div>
+        </div>
+        <div class="panel output-panel">
+          <div class="panel-head"><b>Output</b><button id="copyOutput" class="small">Copy</button></div>
+          <pre id="output" aria-live="polite"></pre>
+        </div>
+      </div>
+    </section>
+    <section class="lower">
+      <div class="panel memory-panel"><div class="panel-head"><b>Memory tape</b><span class="muted">BYTE CELLS</span></div><div id="memory" class="memory"></div><p class="hint">Showing the active cell and nearby memory. Values wrap from 0 to 255.</p></div>
+      <div class="panel diagnostics"><div class="panel-head"><b>Diagnostics</b><span class="muted">MESSAGES</span></div><div id="diagnostic" class="message">Ready to execute.</div><div class="opcode-note"><b>Quick reference</b><p><code>BEEP</code> +1 · <code>BEEp</code> −1 · <code>BEeP</code> +10 · <code>BEep</code> −10</p><p><code>BeEP</code> right · <code>BeEp</code> left · <code>BeeP</code> ASCII · <code>Beep</code> decimal</p><p><code>bEEP</code> input · <code>bEEp</code>/<code>bEeP</code> loop · <code>bEep</code> zero</p><p><code>beEP</code> copy · <code>beEp</code> paste · <code>beeP</code> skip-if-zero · <code>beep</code> no-op</p></div></div>
+    </section>
+    <footer><span>Beeper Studio • early preview</span><span>v3 semantics preserved · v4 extensions not enabled</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
