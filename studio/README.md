@@ -1,0 +1,40 @@
+# Beeper Studio (early browser preview)
+
+This is the first usable Studio interface, hosted as a static web app. Open `index.html` in a modern browser or publish the `studio/` directory with GitHub Pages.
+
+## Included
+
+- Beeper v3 source editor with token count
+- Strict four-character, case-sensitive token parser
+- Run, pause, single-step, and reset controls
+- Standard-input text field
+- ASCII and decimal output panel
+- 30,000-cell memory tape view
+- Open local `.beep` / text files and save source as `.beep`
+- Matched-loop validation and source line/column diagnostics
+- One-million-instruction execution limit
+
+## Reference VM profile (not a claim about undocumented historical behavior)
+
+The repository's v3 README documents byte cells and the 16 opcode meanings, but does not define several machine details. This browser preview makes these explicit choices:
+
+- 30,000 zero-initialized byte cells
+- Data pointer starts at cell 0
+- Copy register starts at 0
+- Moving outside the tape is a runtime error
+- Whitespace is ignored between complete four-letter tokens
+- Invalid or incomplete tokens and unmatched loops are parse errors
+- Input is UTF-8 encoded; one input byte is consumed per `bEEP`; EOF stores 0
+- Decimal output appends digits only, with no automatic separator or newline
+- `beeP` skips exactly one decoded instruction
+- Execution stops after 1,000,000 executed instructions
+
+These are Studio preview profile rules pending comparison with the original `beeper.com` compiler. The preview does not alter the v3 ISA and keeps `beep` as a no-op.
+
+## Current limitations
+
+This is a browser-hosted reference interpreter and editor, not yet the complete cross-platform native Studio. It does not yet compile native executables, persist projects to a workspace automatically, or provide the v4 portable system interface. Browser file access is user-initiated through Open and Save. The IDE logic is currently JavaScript; migrating the editor/tooling core into Beeper depends on first specifying and implementing the required v4 file, memory, and host-service operations.
+
+## Publish with GitHub Pages
+
+In the repository settings, enable Pages for branch `beeper-studio-foundation` and set the folder to `/studio` if the Pages configuration supports that folder. Otherwise publish from the branch root and use a workflow to deploy `studio/` as the Pages artifact. The direct preview path after deployment is `/studio/`.
