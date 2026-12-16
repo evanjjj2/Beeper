@@ -1,0 +1,39 @@
+name: Beeper v3 reference VM
+
+on:
+  push:
+    branches: [beeper-studio-foundation]
+  pull_request:
+    branches: [beeper-studio-foundation]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build reference VM
+        run: cc -std=c99 -O2 -Wall -Wextra -pedantic vm/beeper_vm.c -o beeper-vm
+      - name: Run v3 probes
+        shell: bash
+        run: |
+          set -euo pipefail
+          check() {
+            local file="$1"
+            local expected="$2"
+            local actual
+            actual="$(./beeper-vm "$file")"
+            if [[ "$actual" != "$expected" ]]; then
+              printf 'FAIL %s: expected <%s>, got <%s>\n' "$file" "$expected" "$actual" >&2
+              exit 1
+            fi
+            printf 'PASS %s => %s\n' "$file" "$actual"
+          }
+          check tests/v3/t01-increment.beep "1"
+          check tests/v3/t02-decrement-wrap.beep "255"
+          check tests/v3/t03-reset.beep "0"
+          check tests/v3/t04-noop.beep "1"
+          check tests/v3/t05-loop.beep "0"
+          check tests/v3/t06-skip.beep "0"
+          check tests/v3/t07-clip.beep "1"
+          check tests/v3/t08-eof.beep "0" </dev/null
