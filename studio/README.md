@@ -6,7 +6,7 @@ This is the first usable Studio interface, hosted as a static web app. Open `ind
 
 - Beeper v3 source editor with token count
 - Strict four-character, case-sensitive token parser
-- Run, pause, single-step, and reset controls
+- Run, pause, single-step, and reset controls\n- Shared JavaScript VM core used by the browser app and automated Node tests
 - Standard-input text field
 - ASCII and decimal output panel
 - 30,000-cell memory tape view
